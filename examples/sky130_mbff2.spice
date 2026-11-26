@@ -1,0 +1,64 @@
+* Copyright 2020 The SkyWater PDK Authors
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     https://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*
+* SPDX-License-Identifier: Apache-2.0
+
+
+* Derived from sky130_fd_sc_hd__dfxtp_1 for validation.
+.subckt sky130_mbff2 CLK D0 D1 VGND VNB VPB VPWR Q0 Q1
+X0_X0 B0_a_891_413# CLKBUF B0_a_975_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X1 B0_a_1059_315# B0_a_891_413# VGND VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+X0_X2 B0_a_466_413# CLKB B0_a_561_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X3 B0_a_634_159# CLKB B0_a_891_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X4 B0_a_381_47# CLKBUF B0_a_466_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X5 VPWR D0 B0_a_381_47# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X6 VPWR B0_a_466_413# B0_a_634_159# VPB sky130_fd_pr__pfet_01v8_hvt w=750000u l=150000u
+X0_X7 VGND B0_a_466_413# B0_a_634_159# VNB sky130_fd_pr__nfet_01v8 w=640000u l=150000u
+X0_X8 B0_a_1017_47# B0_a_1059_315# VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X0_X9 B0_a_1059_315# B0_a_891_413# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+X0_X10 B0_a_561_413# B0_a_634_159# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X11 VPWR B0_a_1059_315# Q0 VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+X0_X12 B0_a_891_413# CLKB B0_a_1017_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X0_X13 B0_a_634_159# CLKBUF B0_a_891_413# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X0_X14 B0_a_592_47# B0_a_634_159# VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X0_X15 B0_a_466_413# CLKBUF B0_a_592_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X0_X16 VGND CLKB CLKBUF VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X0_X17 B0_a_381_47# CLKB B0_a_466_413# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X0_X18 CLKB CLK VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X0_X19 CLKB CLK VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=640000u l=150000u
+X0_X20 VPWR CLKB CLKBUF VPB sky130_fd_pr__pfet_01v8_hvt w=640000u l=150000u
+X0_X21 VGND D0 B0_a_381_47# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X0_X22 B0_a_975_413# B0_a_1059_315# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X0_X23 VGND B0_a_1059_315# Q0 VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+X1_X0 B1_a_891_413# CLKBUF B1_a_975_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X1 B1_a_1059_315# B1_a_891_413# VGND VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+X1_X2 B1_a_466_413# CLKB B1_a_561_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X3 B1_a_634_159# CLKB B1_a_891_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X4 B1_a_381_47# CLKBUF B1_a_466_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X5 VPWR D1 B1_a_381_47# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X6 VPWR B1_a_466_413# B1_a_634_159# VPB sky130_fd_pr__pfet_01v8_hvt w=750000u l=150000u
+X1_X7 VGND B1_a_466_413# B1_a_634_159# VNB sky130_fd_pr__nfet_01v8 w=640000u l=150000u
+X1_X8 B1_a_1017_47# B1_a_1059_315# VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X1_X9 B1_a_1059_315# B1_a_891_413# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+X1_X10 B1_a_561_413# B1_a_634_159# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X11 VPWR B1_a_1059_315# Q1 VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+X1_X12 B1_a_891_413# CLKB B1_a_1017_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X1_X13 B1_a_634_159# CLKBUF B1_a_891_413# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X1_X14 B1_a_592_47# B1_a_634_159# VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X1_X15 B1_a_466_413# CLKBUF B1_a_592_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X1_X17 B1_a_381_47# CLKB B1_a_466_413# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X1_X21 VGND D1 B1_a_381_47# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X1_X22 B1_a_975_413# B1_a_1059_315# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1_X23 VGND B1_a_1059_315# Q1 VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+.ends
