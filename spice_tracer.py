@@ -294,6 +294,30 @@ def resolve_inputs(pins, devices, rails, inputs):
     return analyze_from_unknown(pins, devices, rails | inputs)
 
 
+def resolve_with_candidates(pins, devices, rails, inputs, candidates):
+    """Resolve every binary completion of declared unknown inputs."""
+    unknown = sorted(pin for pin in candidates | inputs.keys()
+                     if inputs.get(pin, "X") == "X")
+    if len(unknown) > 8:
+        raise ValueError("Input analysis supports at most eight declared unknown inputs")
+    cases = []
+    for bits in product((0, 1), repeat=len(unknown)):
+        completed = inputs | dict(zip(unknown, bits))
+        cases.extend(resolve_inputs(pins, devices, rails, completed))
+    if not unknown:
+        return cases
+
+    # Preserve uncertainty in the displayed snapshots when completions disagree.
+    snapshots = []
+    for index in (0, 1):
+        snapshot = {}
+        for node in cases[0][index]:
+            values = {case[index][node] for case in cases}
+            snapshot[node] = values.pop() if len(values) == 1 else "X"
+        snapshots.append(snapshot)
+    return [tuple(snapshots)]
+
+
 def target_suggestions(target, candidates, inputs, cases, solve):
     """Find the smallest number of additional binary input assignments."""
     if target not in cases[0][1]:
@@ -349,26 +373,26 @@ def main():
                      {"VGND": 0, "VNB": 0, "VPB": 1, "VPWR": 1}.items()
                      if pin in pins}
         suggestions = None
-        if args.input and not args.target:
-            raise ValueError("--input requires --target")
-        if args.set or args.target:
+        if args.set or args.target or args.input:
             if args.d is not None or args.old_q is not None:
                 raise ValueError("--set and --target use pin assignments instead of --d or --old-q")
             inputs = assignments(args.set, bits | {"x": "X", "rise": "RISE", "fall": "FALL"},
                                  str.upper)
-            cases = resolve_inputs(pins, devices, rails, inputs)
+            candidates = set(args.input)
+            invalid = candidates - (set(pins) - rails.keys() - {args.target})
+            if invalid:
+                raise ValueError(f"Invalid candidate input pins: {', '.join(sorted(invalid))}")
+
+            def solve(values):
+                return resolve_with_candidates(pins, devices, rails, values, candidates)
+
+            cases = solve(inputs)
             if any(value in ("RISE", "FALL") for value in inputs.values()):
                 scenario = "  ".join(f"{pin}={value}" for pin, value in inputs.items())
             else:
                 scenario = "  ".join(f"{pin}=X->{bit}" for pin, bit in inputs.items())
             if args.target:
-                invalid = set(args.input) - (set(pins) - rails.keys() - {args.target})
-                if invalid:
-                    raise ValueError(f"Invalid candidate input pins: {', '.join(sorted(invalid))}")
-                suggestions = target_suggestions(
-                    args.target, set(args.input), inputs, cases,
-                    lambda values: resolve_inputs(pins, devices, rails, values),
-                )
+                suggestions = target_suggestions(args.target, candidates, inputs, cases, solve)
         else:
             if args.d is None:
                 raise ValueError("Specify input assignments with --set or a DFF edge with --d")
